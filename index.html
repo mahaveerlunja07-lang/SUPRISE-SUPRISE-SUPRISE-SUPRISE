@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Rose Day Tannu</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    background:radial-gradient(circle at top,#2b1055,#09001a);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+}
+
+/* ⭐ Stars */
+.star{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    opacity:.8;
+    animation:twinkle 3s infinite alternate;
+}
+@keyframes twinkle{
+    from{opacity:.3;}
+    to{opacity:1;}
+}
+
+.center{text-align:center;z-index:2;}
+.hidden{display:none;}
+
+/* 🌹 Page 1 */
+#rose{
+    font-size:120px;
+    cursor:pointer;
+    transition:.3s;
+}
+#rose:hover{transform:scale(1.2);}
+#clickText{margin-top:15px;font-size:22px;}
+
+/* 🌸 Petals burst */
+.petal{
+    position:absolute;
+    font-size:30px;
+    animation:fly 2s forwards;
+}
+@keyframes fly{
+    to{
+        transform:translate(var(--x),var(--y)) rotate(360deg);
+        opacity:0;
+    }
+}
+
+/* 💖 Page 2 */
+h1{font-size:44px;}
+#nameMain{
+    font-size:34px;
+    margin-bottom:20px;
+    color:#ffd6e8;
+    text-shadow:0 0 10px rgba(255,182,213,0.6);
+}
+#box{
+    font-size:90px;
+    cursor:pointer;
+    animation:bounce 1.5s infinite;
+}
+#touch{margin-top:10px;font-size:20px;}
+#message{
+    margin-top:30px;
+    font-size:22px;
+    line-height:1.7;
+    animation:fadeIn 2.5s ease;
+}
+
+/* Animations */
+@keyframes bounce{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-15px);}
+}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+
+/* 🌹 Rose rain */
+.roseRain{
+    position:absolute;
+    top:-50px;
+    font-size:30px;
+    animation:fall linear forwards;
+}
+@keyframes fall{
+    to{transform:translateY(110vh) rotate(360deg);opacity:.9;}
+}
+
+/* 💕 Floating name */
+.floatingName{
+    position:absolute;
+    font-size:24px;
+    color:#ffb6d5;
+    opacity:.8;
+    animation:drift 10s linear forwards;
+}
+@keyframes drift{
+    from{transform:translateX(-30vw);}
+    to{transform:translateX(110vw);}
+}
+
+/* ❤️ Hearts animation */
+.heart{
+    position:absolute;
+    font-size:22px;
+    animation:heartFloat 7s linear forwards;
+}
+@keyframes heartFloat{
+    from{
+        transform:translateY(110vh) scale(0.6);
+        opacity:0;
+    }
+    to{
+        transform:translateY(-10vh) scale(1.2);
+        opacity:1;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎶 Music -->
+<audio id="music" loop preload="auto">
+    <source src="https://cdn.pixabay.com/download/audio/2022/10/09/audio_7d2cfa0fbb.mp3?filename=indian-romantic-flute-121857.mp3" type="audio/mpeg">
+</audio>
+
+<!-- 🌹 Page 1 -->
+<div id="page1" class="center">
+    <div id="rose">🌹</div>
+    <div id="clickText">Click the rose Tannu</div>
+</div>
+
+<!-- 💖 Page 2 -->
+<div id="page2" class="center hidden">
+    <h1>Happy Rose Day 🌹</h1>
+    <div id="nameMain">Tannu</div>
+    <div id="box">🎁</div>
+    <div id="touch">Touch me for surprise 😘</div>
+    <div id="message" class="hidden">
+        But you’re more prettier than these roses 🌸<br>
+        And you deserve the whole garden of roses 🌹🌹🌹<br>
+        Because you make my world beautiful every single day<br><br>
+        <strong>I love you ❤️</strong>
+    </div>
+</div>
+
+<script>
+const rose=document.getElementById("rose");
+const page1=document.getElementById("page1");
+const page2=document.getElementById("page2");
+const box=document.getElementById("box");
+const message=document.getElementById("message");
+const music=document.getElementById("music");
+
+/* 🌸 Rose click effect */
+rose.addEventListener("click",()=>{
+    music.play().catch(()=>{});
+
+    for(let i=0;i<30;i++){
+        let p=document.createElement("div");
+        p.innerHTML="🌸";
+        p.className="petal";
+        p.style.left="50%";
+        p.style.top="50%";
+        p.style.setProperty("--x",Math.random()*600-300+"px");
+        p.style.setProperty("--y",Math.random()*600-300+"px");
+        document.body.appendChild(p);
+        setTimeout(()=>p.remove(),2000);
+    }
+
+    setTimeout(()=>{
+        page1.classList.add("hidden");
+        page2.classList.remove("hidden");
+    },1800);
+});
+
+/* 🎁 Surprise box */
+box.addEventListener("click",()=>{
+    message.classList.remove("hidden");
+    box.innerHTML="✨";
+
+    /* Vibrate phone gently for 200ms if supported */
+    if(navigator.vibrate){
+        navigator.vibrate(200);
+    }
+});
+
+/* ⭐ Stars */
+for(let i=0;i<120;i++){
+    let s=document.createElement("div");
+    s.className="star";
+    s.style.left=Math.random()*100+"vw";
+    s.style.top=Math.random()*100+"vh";
+    s.style.animationDuration=(2+Math.random()*3)+"s";
+    document.body.appendChild(s);
+}
+
+/* 🌹 Rose rain */
+setInterval(()=>{
+    let r=document.createElement("div");
+    r.className="roseRain";
+    r.innerHTML="🌹";
+    r.style.left=Math.random()*100+"vw";
+    r.style.animationDuration=(4+Math.random()*3)+"s";
+    document.body.appendChild(r);
+    setTimeout(()=>r.remove(),7000);
+},450);
+
+/* 💕 Floating name */
+setInterval(()=>{
+    let n=document.createElement("div");
+    n.className="floatingName";
+    n.innerHTML="Tannu";
+    n.style.top=Math.random()*80+"vh";
+    document.body.appendChild(n);
+    setTimeout(()=>n.remove(),10000);
+},3000);
+
+/* ❤️ Floating hearts */
+setInterval(()=>{
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML=Math.random()>0.5?"❤️":"💗";
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=(18+Math.random()*18)+"px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),7000);
+},600);
+</script>
+
+</body>
+</html>
